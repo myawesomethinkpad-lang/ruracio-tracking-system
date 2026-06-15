@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pledges Management</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7f6;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #0b7d3b;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, .1);
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: #ffd700;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        .nav-links i {
+            margin-right: 6px;
+        }
+
+        /* PAGE */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .page-title {
+            color: #0b7d3b;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .1);
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            outline: none;
+            border-color: #0b7d3b;
+        }
+
+        .btn {
+            margin-top: 20px;
+            padding: 12px 25px;
+            background: #ffd700;
+            color: #222;
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .btn:hover {
+            background: #e6c200;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        th {
+            background: #0b7d3b;
+            color: white;
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        tr:hover {
+            background: #f8f8f8;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .delete-btn:hover {
+            background: #b02a37;
+        }
+
+        .total-box {
+            margin-top: 20px;
+            background: #f0fff4;
+            border-left: 5px solid #0b7d3b;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 15px;
+            }
+
+            table {
+                font-size: 14px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fas fa-ring"></i>
+            Wedding Finance Manager
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contributors.html">Contributors</a></li>
+            <li><a href="pledges.html">Pledges</a></li>
+            <li><a href="received.html">Received</a></li>
+            <li><a href="budget.html">Budget</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- CONTENT -->
+
+    <div class="container">
+
+        <h1 class="page-title">
+            Record Wedding Pledges
+        </h1>
+
+        <div class="card">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Contributor</label>
+                    <select id="contributor"></select>
+                </div>
+
+                <div class="input-group">
+                    <label>Pledge Type</label>
+                    <select id="pledgeType">
+                        <option value="Cash">Cash</option>
+                        <option value="Cow">Cow</option>
+                        <option value="Goat">Goat</option>
+                        <option value="Food">Food</option>
+                        <option value="Service">Service</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label>Description</label>
+                    <input type="text" id="description" placeholder="Enter description">
+                </div>
+
+                <div class="input-group">
+                    <label>Value (KSh)</label>
+                    <input type="number" id="amount" placeholder="Enter amount">
+                </div>
+
+            </div>
+
+            <button class="btn" onclick="addPledge()">
+                <i class="fas fa-plus"></i>
+                Save Pledge
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Recorded Pledges</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Contributor</th>
+                        <th>Type</th>
+                        <th>Description</th>
+                        <th>Value (KSh)</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="pledgesTable"></tbody>
+
+            </table>
+
+            <div class="total-box">
+                Total Pledged:
+                KSh <span id="totalPledged">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let contributors =
+            JSON.parse(localStorage.getItem("contributors")) || [];
+
+        let pledges =
+            JSON.parse(localStorage.getItem("pledges")) || [];
+
+        const contributorSelect =
+            document.getElementById("contributor");
+
+        function loadContributors() {
+
+            contributorSelect.innerHTML =
+                "<option value=''>Select Contributor</option>";
+
+            contributors.forEach(person => {
+
+                contributorSelect.innerHTML += `
+        <option value="${person.name}">
+            ${person.name}
+        </option>
+        `;
+            });
+
+        }
+
+        function savePledges() {
+
+            localStorage.setItem(
+                "pledges",
+                JSON.stringify(pledges)
+            );
+
+        }
+
+        function addPledge() {
+
+            const contributor =
+                document.getElementById("contributor").value;
+
+            const pledgeType =
+                document.getElementById("pledgeType").value;
+
+            const description =
+                document.getElementById("description").value;
+
+            const amount =
+                document.getElementById("amount").value;
+
+            if (contributor === "" || amount === "") {
+
+                alert("Please fill all required fields.");
+                return;
+
+            }
+
+            pledges.push({
+                contributor,
+                pledgeType,
+                description,
+                amount: Number(amount)
+            });
+
+            savePledges();
+            displayPledges();
+
+            document.getElementById("description").value = "";
+            document.getElementById("amount").value = "";
+
+        }
+
+        function displayPledges() {
+
+            const table =
+                document.getElementById("pledgesTable");
+
+            table.innerHTML = "";
+
+            let total = 0;
+
+            pledges.forEach((pledge, index) => {
+
+                total += pledge.amount;
+
+                table.innerHTML += `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${pledge.contributor}</td>
+            <td>${pledge.pledgeType}</td>
+            <td>${pledge.description}</td>
+            <td>${pledge.amount.toLocaleString()}</td>
+            <td>
+                <button class="delete-btn"
+                onclick="deletePledge(${index})">
+                Delete
+                </button>
+            </td>
+        </tr>
+        `;
+            });
+
+            document.getElementById("totalPledged")
+                .innerText = total.toLocaleString();
+
+        }
+
+        function deletePledge(index) {
+
+            if (confirm("Delete this pledge?")) {
+
+                pledges.splice(index, 1);
+
+                savePledges();
+                displayPledges();
+
+            }
+
+        }
+
+        loadContributors();
+        displayPledges();
+
+    </script>
+
+</body>
+
+</html>

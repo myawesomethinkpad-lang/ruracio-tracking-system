@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Budget Reconciliation</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f4f7f5;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #0b7d3b;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: #ffd700;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: .3s;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* PAGE */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .page-title {
+            color: #0b7d3b;
+            margin-bottom: 25px;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+
+        .card i {
+            font-size: 2rem;
+            color: #0b7d3b;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            color: #555;
+            margin-bottom: 10px;
+        }
+
+        .card h2 {
+            color: #0b7d3b;
+        }
+
+        /* PROGRESS */
+
+        .progress-section {
+            margin-top: 30px;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+
+        .progress-title {
+            margin-bottom: 15px;
+            color: #0b7d3b;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 30px;
+            background: #ddd;
+            border-radius: 50px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: #ffd700;
+            transition: 1s;
+        }
+
+        .percent {
+            margin-top: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        /* SUMMARY */
+
+        .summary {
+            margin-top: 30px;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+        }
+
+        .summary h2 {
+            color: #0b7d3b;
+            margin-bottom: 20px;
+        }
+
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .summary-table td {
+            padding: 15px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .summary-table td:first-child {
+            font-weight: bold;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:768px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fas fa-ring"></i>
+            Wedding Finance Manager
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contributors.html">Contributors</a></li>
+            <li><a href="pledges.html">Pledges</a></li>
+            <li><a href="budget.html">Budget</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+
+    </nav>
+
+    <div class="container">
+
+        <h1 class="page-title">
+            Budget Reconciliation Dashboard
+        </h1>
+
+        <div class="cards">
+
+            <div class="card">
+                <i class="fas fa-wallet"></i>
+                <h3>Target Budget</h3>
+                <h2 id="budget">
+                    KSh 300,000
+                </h2>
+            </div>
+
+            <div class="card">
+                <i class="fas fa-hand-holding-dollar"></i>
+                <h3>Total Pledged</h3>
+                <h2 id="pledged">
+                    KSh 0
+                </h2>
+            </div>
+            <div class="card">
+                <i class="fas fa-clock"></i>
+                <h3>Outstanding Pledges</h3>
+                <h2 id="outstanding">
+                    KSh 0
+                </h2>
+            </div>
+            <div class="card">
+                <i class="fas fa-scale-balanced"></i>
+                <h3>Remaining Balance</h3>
+                <h2 id="balance">
+                    KSh 0
+                </h2>
+            </div>
+
+        </div>
+
+        <div class="progress-section">
+
+            <h2 class="progress-title">
+                Funding Progress
+            </h2>
+
+            <div class="progress-bar">
+
+                <div class="progress-fill" id="progressFill">
+                </div>
+
+            </div>
+
+            <div class="percent">
+                <span id="percentage">
+                    0%
+                </span>
+                Funded
+            </div>
+
+        </div>
+
+        <div class="summary">
+
+            <h2>Budget Summary</h2>
+
+            <table class="summary-table">
+
+                <tr>
+                    <td>Target Budget</td>
+                    <td id="targetValue">
+                        KSh 300,000
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Total Contributions</td>
+                    <td id="pledgedValue">
+                        KSh 0
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Outstanding Balance</td>
+                    <td id="balanceValue">
+                        KSh 0
+                    </td>
+                </tr>
+
+                <tr>
+                    <td>Funding Percentage</td>
+                    <td id="fundingValue">
+                        0%
+                    </td>
+                </tr>
+
+            </table>
+
+        </div>
+
+    </div>
+    <div class="summary">
+
+        <h2>Contribution Reconciliation</h2>
+
+        <table class="summary-table">
+
+            <thead>
+                <tr>
+                    <th>Contributor</th>
+                    <th>Pledged</th>
+                    <th>Received</th>
+                    <th>Balance</th>
+                </tr>
+            </thead>
+
+            <tbody id="reconciliationTable">
+            </tbody>
+
+        </table>
+
+    </div>
+    <script>
+
+        const TARGET_BUDGET = 300000;
+
+        const pledges =
+            JSON.parse(localStorage.getItem("pledges")) || [];
+        const received =
+            JSON.parse(localStorage.getItem("received")) || [];
+        let totalPledged = 0;
+        let totalReceived = 0;
+        let outstandingPledges =
+            totalPledged - totalReceived;
+
+        if (outstandingPledges < 0) {
+            outstandingPledges = 0;
+        }
+
+        pledges.forEach(item => {
+            totalPledged += Number(item.amount);
+        });
+
+        received.forEach(item => {
+            totalReceived += Number(item.amount);
+        });
+        let balance =
+            TARGET_BUDGET - totalReceived;
+        if (balance < 0) {
+            balance = 0;
+        }
+
+        let percentage =
+            (totalReceived / TARGET_BUDGET) * 100;
+
+        if (percentage > 100) {
+            percentage = 100;
+        }
+
+        document.getElementById("pledged")
+            .innerText =
+            "KSh " + totalPledged.toLocaleString();
+
+        document.getElementById("balance")
+            .innerText =
+            "KSh " + balance.toLocaleString();
+
+        document.getElementById("pledgedValue")
+            .innerText =
+            "KSh " + totalPledged.toLocaleString();
+
+        document.getElementById("balanceValue")
+            .innerText =
+            "KSh " + balance.toLocaleString();
+
+        document.getElementById("fundingValue")
+            .innerText =
+            percentage.toFixed(1) + "%";
+
+        document.getElementById("percentage")
+            .innerText =
+            percentage.toFixed(1) + "%";
+
+        document.getElementById("progressFill")
+            .style.width =
+            percentage + "%";
+        document.getElementById("outstanding")
+            .innerText =
+            "KSh " + outstandingPledges.toLocaleString();
+        const reconciliationTable =
+            document.getElementById("reconciliationTable");
+
+        let contributorsMap = {};
+
+        // Calculate pledged amounts
+        pledges.forEach(item => {
+
+            if (!contributorsMap[item.contributor]) {
+
+                contributorsMap[item.contributor] = {
+                    pledged: 0,
+                    received: 0
+                };
+            }
+
+            contributorsMap[item.contributor].pledged +=
+                Number(item.amount);
+
+        });
+
+        // Calculate received amounts
+        received.forEach(item => {
+
+            if (!contributorsMap[item.contributor]) {
+
+                contributorsMap[item.contributor] = {
+                    pledged: 0,
+                    received: 0
+                };
+            }
+
+            contributorsMap[item.contributor].received +=
+                Number(item.amount);
+
+        });
+
+        // Build table rows
+        for (let contributor in contributorsMap) {
+
+            let pledged =
+                contributorsMap[contributor].pledged;
+
+            let receivedAmount =
+                contributorsMap[contributor].received;
+
+            let balance =
+                pledged - receivedAmount;
+
+            reconciliationTable.innerHTML += `
+    <tr>
+        <td>${contributor}</td>
+        <td>KSh ${pledged.toLocaleString()}</td>
+        <td>KSh ${receivedAmount.toLocaleString()}</td>
+        <td>KSh ${balance.toLocaleString()}</td>
+    </tr>
+    `;
+        }
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wedding Contribution Management System</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fas fa-ring"></i>
+            Wedding Finance Manager
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contributors.html">Contributors</a></li>
+            <li><a href="pledges.html">Pledges</a></li>
+            <li><a href="received.html">Received</a></li>
+            <li><a href="budget.html">Budget</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <h1>Traditional Wedding Contribution Tracking & Budget Reconciliation System</h1>
+
+            <p>
+                Manage contributors, track pledges, monitor received contributions,
+                reconcile budgets, and generate financial reports efficiently for
+                traditional wedding ceremonies.
+            </p>
+
+            <a href="contributors.html" class="btn">
+                Get Started
+            </a>
+
+        </div>
+
+        <div class="hero-image">
+            <i class="fas fa-chart-pie"></i>
+        </div>
+
+    </section>
+
+    <!-- DASHBOARD STATISTICS -->
+    <section class="stats">
+
+        <div class="card">
+            <i class="fas fa-bullseye"></i>
+            <h2>KSh 300,000</h2>
+            <p>Target Budget</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-users"></i>
+            <h2 id="contributorsCount">0</h2>
+            <p>Total Contributors</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-hand-holding-dollar"></i>
+            <h2 id="totalPledged">KSh 0</h2>
+            <p>Total Pledged</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-money-bill-wave"></i>
+            <h2 id="totalReceived">KSh 0</h2>
+            <p>Total Received</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-clock"></i>
+            <h2 id="outstandingPledges">KSh 0</h2>
+            <p>Outstanding Pledges</p>
+        </div>
+
+        <div class="card">
+            <i class="fas fa-wallet"></i>
+            <h2 id="remainingBudget">KSh 0</h2>
+            <p>Remaining Budget</p>
+        </div>
+
+    </section>
+    <!-- PROGRESS SECTION -->
+    <div class="progress-wrapper">
+
+        <h2>Funding Progress</h2>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p id="fundingPercentageText">0% Funded</p>
+
+    </div>
+
+    <!-- FUNDING PROGRESS -->
+    <section class="features">
+
+        <h2>Funding Progress</h2>
+
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <p id="fundingPercentage">0% Funded</p>
+
+    </section>
+
+    <!-- QUICK ACTIONS -->
+    <section class="features">
+
+        <h2>Quick Actions</h2>
+
+        <div class="feature-container">
+
+            <a href="contributors.html" class="feature-box">
+                <i class="fas fa-user-plus"></i>
+                <h3>Add Contributor</h3>
+                <p>Register a new contributor.</p>
+            </a>
+
+            <a href="pledges.html" class="feature-box">
+                <i class="fas fa-list-check"></i>
+                <h3>Record Pledge</h3>
+                <p>Add pledged contributions.</p>
+            </a>
+
+            <a href="received.html" class="feature-box">
+                <i class="fas fa-money-check-dollar"></i>
+                <h3>Record Received</h3>
+                <p>Capture actual contributions received.</p>
+            </a>
+
+            <a href="reports.html" class="feature-box">
+                <i class="fas fa-chart-column"></i>
+                <h3>View Reports</h3>
+                <p>Generate contribution summaries.</p>
+            </a>
+
+        </div>
+
+    </section>
+
+    <!-- SYSTEM FEATURES -->
+    <section class="features">
+
+        <h2>System Features</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-box">
+                <i class="fas fa-users"></i>
+                <h3>Contributor Management</h3>
+                <p>Manage contributor records efficiently.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-hand-holding-dollar"></i>
+                <h3>Pledge Tracking</h3>
+                <p>Track pledged cash and in-kind contributions.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-scale-balanced"></i>
+                <h3>Budget Reconciliation</h3>
+                <p>Compare pledged and received contributions automatically.</p>
+            </div>
+
+            <div class="feature-box">
+                <i class="fas fa-file-invoice-dollar"></i>
+                <h3>Financial Reports</h3>
+                <p>Generate clear and accurate wedding finance reports.</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>
+            Wedding Contribution Tracking & Budget Reconciliation System © 2026
+        </p>
+    </footer>
+
+    <script>
+
+        const TARGET_BUDGET = 300000;
+
+        const contributors =
+            JSON.parse(localStorage.getItem("contributors")) || [];
+
+        const pledges =
+            JSON.parse(localStorage.getItem("pledges")) || [];
+
+        const received =
+            JSON.parse(localStorage.getItem("received")) || [];
+
+        let totalPledged = 0;
+        let totalReceived = 0;
+
+        pledges.forEach(item => {
+            totalPledged += Number(item.amount);
+        });
+
+        received.forEach(item => {
+            totalReceived += Number(item.amount);
+        });
+
+        let outstanding =
+            totalPledged - totalReceived;
+
+        if (outstanding < 0) {
+            outstanding = 0;
+        }
+
+        let remaining =
+            TARGET_BUDGET - totalReceived;
+
+        if (remaining < 0) {
+            remaining = 0;
+        }
+
+        let percentage =
+            (totalReceived / TARGET_BUDGET) * 100;
+
+        if (percentage > 100) {
+            percentage = 100;
+        }
+
+        document.getElementById("contributorsCount").innerText =
+            contributors.length;
+
+        document.getElementById("totalPledged").innerText =
+            "KSh " + totalPledged.toLocaleString();
+
+        document.getElementById("totalReceived").innerText =
+            "KSh " + totalReceived.toLocaleString();
+
+        document.getElementById("outstandingPledges").innerText =
+            "KSh " + outstanding.toLocaleString();
+
+        document.getElementById("remainingBudget").innerText =
+            "KSh " + remaining.toLocaleString();
+
+        document.getElementById("fundingPercentage").innerText =
+            percentage.toFixed(1) + "% Funded";
+
+        document.getElementById("progressFill").style.width =
+            percentage + "%";
+
+    </script>
+
+</body>
+
+</html>

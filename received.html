@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Received Contributions</title>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f5f7f6;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: #0b7d3b;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .logo i {
+            color: #ffd700;
+            margin-right: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover {
+            color: #ffd700;
+        }
+
+        /* PAGE */
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+        }
+
+        .page-title {
+            color: #0b7d3b;
+            margin-bottom: 20px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+            margin-bottom: 25px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .btn {
+            margin-top: 20px;
+            background: #ffd700;
+            color: #222;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #e6c300;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            background: #0b7d3b;
+            color: white;
+            padding: 12px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .delete-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .summary {
+            margin-top: 20px;
+            background: #f0fff4;
+            border-left: 5px solid #0b7d3b;
+            padding: 15px;
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+
+        @media(max-width:768px) {
+
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            .nav-links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i class="fas fa-ring"></i>
+            Wedding Finance Manager
+        </div>
+
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contributors.html">Contributors</a></li>
+            <li><a href="pledges.html">Pledges</a></li>
+            <li><a href="received.html">Received</a></li>
+            <li><a href="budget.html">Budget</a></li>
+            <li><a href="reports.html">Reports</a></li>
+        </ul>
+
+    </nav>
+
+    <div class="container">
+
+        <h1 class="page-title">
+            Received Contributions
+        </h1>
+
+        <div class="card">
+
+            <div class="form-grid">
+
+                <div class="input-group">
+                    <label>Contributor</label>
+                    <select id="contributor"></select>
+                </div>
+
+                <div class="input-group">
+                    <label>Amount Received (KSh)</label>
+                    <input type="number" id="amount">
+                </div>
+
+                <div class="input-group">
+                    <label>Date Received</label>
+                    <input type="date" id="date">
+                </div>
+
+            </div>
+
+            <button class="btn" onclick="addReceived()">
+                Save Contribution
+            </button>
+
+        </div>
+
+        <div class="card">
+
+            <h2>Received Contributions</h2>
+
+            <table>
+
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Contributor</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="receivedTable"></tbody>
+
+            </table>
+
+            <div class="summary">
+                Total Received:
+                KSh <span id="totalReceived">0</span>
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        let contributors =
+            JSON.parse(localStorage.getItem("contributors")) || [];
+
+        let received =
+            JSON.parse(localStorage.getItem("received")) || [];
+
+        function loadContributors() {
+
+            const select =
+                document.getElementById("contributor");
+
+            select.innerHTML =
+                "<option value=''>Select Contributor</option>";
+
+            contributors.forEach(person => {
+
+                select.innerHTML += `
+        <option value="${person.name}">
+            ${person.name}
+        </option>
+        `;
+
+            });
+
+        }
+
+        function saveReceived() {
+
+            localStorage.setItem(
+                "received",
+                JSON.stringify(received)
+            );
+
+        }
+
+        function addReceived() {
+
+            const contributor =
+                document.getElementById("contributor").value;
+
+            const amount =
+                document.getElementById("amount").value;
+
+            const date =
+                document.getElementById("date").value;
+
+            if (
+                contributor === "" ||
+                amount === "" ||
+                date === ""
+            ) {
+                alert("Please fill all fields.");
+                return;
+            }
+
+            received.push({
+                contributor,
+                amount: Number(amount),
+                date
+            });
+
+            saveReceived();
+            displayReceived();
+
+            document.getElementById("amount").value = "";
+            document.getElementById("date").value = "";
+        }
+
+        function displayReceived() {
+
+            const table =
+                document.getElementById("receivedTable");
+
+            table.innerHTML = "";
+
+            let total = 0;
+
+            received.forEach((item, index) => {
+
+                total += item.amount;
+
+                table.innerHTML += `
+        <tr>
+            <td>${index + 1}</td>
+            <td>${item.contributor}</td>
+            <td>${item.amount.toLocaleString()}</td>
+            <td>${item.date}</td>
+            <td>
+                <button
+                class="delete-btn"
+                onclick="deleteReceived(${index})">
+                Delete
+                </button>
+            </td>
+        </tr>
+        `;
+            });
+
+            document.getElementById("totalReceived")
+                .innerText =
+                total.toLocaleString();
+
+        }
+
+        function deleteReceived(index) {
+
+            if (confirm("Delete record?")) {
+
+                received.splice(index, 1);
+
+                saveReceived();
+                displayReceived();
+            }
+
+        }
+
+        loadContributors();
+        displayReceived();
+
+    </script>
+
+</body>
+
+</html>
